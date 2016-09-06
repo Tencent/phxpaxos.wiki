@@ -12,6 +12,6 @@
 
 [Paxos理论介绍(4): 动态成员变更](https://zhuanlan.zhihu.com/p/22148265)
 
-文档
+### 文档
 
 [options.h参数中文说明](https://github.com/tencent-wechat/phxpaxos/wiki/options.h%E5%8F%82%E6%95%B0%E4%B8%AD%E6%96%87%E8%AF%B4%E6%98%8E)
