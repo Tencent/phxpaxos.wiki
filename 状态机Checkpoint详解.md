@@ -25,10 +25,13 @@ Checkpoint的出现用于解决这个问题。我们不能要求开发者做到*
 在没有Checkpoint的情况下，节点之间数据的对齐只需要进行PaxosLog的Learn即可，而加入了Checkpoint，则需要一个Checkpoint+PaxosLog的数据对齐。PaxosLog的对齐是有PhxPaxos自动完成的，但Checkpoint数据是掌握在开发者手里的，所以我们需要`sm.h`里面一些函数来协助我们获取这些数据，以完成一个Checkpoint+PaxosLog的自动数据对齐。
 
 下图展示一个自动对齐数据的流程：
+
 ![](https://github.com/tencent-wechat/phxpaxos/blob/master/doc/images/transfer_checkpoint_automatic.jpg)
+
 图示首先展示了需要传输Checkpoint的情况，NodeA所需的PaxosLog在NodeB已经被删除了，这种情况需要进行Checkpoint的传输。这也回答了上文为啥我们建议开发者保留一定量的PaxosLog，因为Checkpoint的传输往往是一个非常重的操作，并且这里还要涉及到非常多的流程，所以我们建议能不出现Checkpoint的自动对齐则不要出现，以保持服务的稳定性。
 
 Checkpoint自动传输流程
+
 > 如开发者使用了Checkpoint，则以下4个函数都需由开发者重载实现。
 
  - `StateMachine::LockCheckpointState()`用于开发者锁定状态机Checkpoint数据，这个锁定的意思是指这份数据文件不能被修改，移动和删除，因为接下来PhxPaxos就要将这些文件发送给其他节点，而如果这个过程中出现了修改，则发送的数据可能乱掉。
