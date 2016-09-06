@@ -1,0 +1,13 @@
+# 中文WIKI
+
+### 文章
+
+[实现的一些原理和细节](http://mp.weixin.qq.com/s?__biz=MzI4NDMyNTU2Mw==&mid=2247483695&idx=1&sn=91ea422913fc62579e020e941d1d059e#rd)
+
+[Paxos理论介绍(1): 朴素Paxos算法理论推导与证明](https://zhuanlan.zhihu.com/p/21438357)
+
+[Paxos理论介绍(2): Multi-Paxos与Leader](https://zhuanlan.zhihu.com/p/21466932)
+
+[Paxos理论介绍(3): Master选举](https://zhuanlan.zhihu.com/p/21540239)
+
+[Paxos理论介绍(4): 动态成员变更](https://zhuanlan.zhihu.com/p/22148265)
