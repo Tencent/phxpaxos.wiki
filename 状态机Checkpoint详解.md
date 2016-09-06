@@ -7,12 +7,15 @@
 # 以状态机的Checkpoint来启动PhxPaxos
 
 Checkpoint的出现用于解决这个问题。我们不能要求开发者做到**时刻**的状态机数据正确，但要求开发者生成一个状态机的Checkpoint的时候，这份数据必须是正确的完整的。一个Checkpoint代表着一份**某一时刻**被固化下来的状态机数据，它通过`sm.h`下的`StateMachine::GetCheckpointInstanceID()`函数反馈它的精确时刻，于是每次启动的**重演**，我们只需要从这个时刻所指向PaxosLog位置开始而不是从0开始。下图描述了这一过程：
+
 ![](https://github.com/tencent-wechat/phxpaxos/blob/master/doc/images/start_with_checkpoint.jpg)
 
 # 控制PhxPaxos删除PaxosLog
 
 有了一份Checkpoint，我们即可完成PaxosLog的删除，因为`StateMachine::GetCheckpointInstanceID()`之前的PaxosLog都是不再需要的了。
+
 ![](https://github.com/tencent-wechat/phxpaxos/blob/master/doc/images/delete_log_before_checkpoint.jpg)
+
 `Node::PausePaxosLogCleaner()`和`Node::ContinuePaxosLogCleaner()`这两个函数控制删除PaxosLog这个线程的运行。因为删除操作是从磁盘中清除数据，所以肯定要占用一些I/O资源，如果开发者不希望在业务高峰期等进行这些操作，则可以通过这两个函数，控制删除操作的运行时间。
 
 `Node::SetHoldPaxosLogCount()`控制我们需要保留多少在`StateMachine::GetCheckpointInstanceID()`之前的PaxosLog。为何我们仍然希望开发者保留一定量的PaxosLog，这里涉及到一个数据对齐的问题。
@@ -27,6 +30,7 @@ Checkpoint的出现用于解决这个问题。我们不能要求开发者做到*
 
 Checkpoint自动传输流程
 > 如开发者使用了Checkpoint，则以下4个函数都需由开发者重载实现。
+
  - `StateMachine::LockCheckpointState()`用于开发者锁定状态机Checkpoint数据，这个锁定的意思是指这份数据文件不能被修改，移动和删除，因为接下来PhxPaxos就要将这些文件发送给其他节点，而如果这个过程中出现了修改，则发送的数据可能乱掉。
  - `StateMachine::GetCheckpointState()`是Phxpaxos获取Checkpoint的文件列表，从而将文件发送给其他节点。
  - `StateMachine::UnLockCheckpointState()`是当PhxPaxos发送Checkpoint到其他节点完成后，会调用的解锁函数，解除对开发者的状态机Checkpoint数据的锁定。
