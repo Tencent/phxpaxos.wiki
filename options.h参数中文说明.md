@@ -1,7 +1,7 @@
 # Class Options
  - `LogStorage * poLogStorage`开发者可自行实现用于存储Paxos数据的模块，这个存储模块通过这个指针进行设置。
  - `std::string sLogStoragePath`我们同时提供了默认的存储，无需开发者自行实现，仅需要传递一个存储目录路径即可。
- - `bool bSync`控制我们默认存储每次写盘是否附加fdatasync，如果设置为`false`，那么在机器进行断点重启的情况下有可能会导致磁盘丢失数据，从而影响PhxPaxos的数据一致性，默认为`true`.当然机器重启并非意味着100%的磁盘数据丢失，并且在磁盘数据丢失的情况下，也不是100%会导致数据不一致，愿意冒这个风险的开发者，设置为`false`将获得更高的性能。
+ - `bool bSync`控制我们默认存储每次写盘是否附加fdatasync，如果设置为`false`，那么在机器重启的情况下有可能会导致磁盘丢失数据，从而影响PhxPaxos的数据一致性，默认为`true`。当然机器重启并非意味着100%的磁盘数据丢失，并且在磁盘数据丢失的情况下，也不是100%会导致数据不一致，愿意冒这个风险的开发者，设置为`false`将获得更高的性能。
  - `int iSyncInterval`一个权衡，设置每个多少次写入附加一次fdatasync，降低机器重启丢失的数据量，从而大幅降低数据出现不一致的几率。
  - `NetWork * poNetWork`开发者可自行实现PhxPaxos网络通信的模块。
  - `size_t iUDPMaxSize`默认网络模块对于小于`iUDPMaxSize`的网络包会采用UDP协议进行发送和接收，否则采用TCP，根据网络质量情况调整这个值。
