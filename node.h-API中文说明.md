@@ -20,7 +20,7 @@
 ## 基础API
 #### `int Propose(const int iGroupIdx, const std::string & sValue, uint64_t & llInstanceID)`
 
-> 往集群写入一个值，并且不带状态机。这个API适用范围较窄，一般将PhxPaxos当作纯粹的有序队列来使用才会调用这个API.
+往集群写入一个值，并且不带状态机。这个API适用范围较窄，一般将PhxPaxos当作纯粹的有序队列来使用才会调用这个API.
 
 #### 参数
  - **入参** `sValue`: 提议的值。
@@ -36,7 +36,7 @@
  - `PaxosTryCommitRet_TooManyThreadWaiting_Reject`: 超过设置的最大等待线程数，直接拒绝`Propose`.
 
 #### `int Propose(const int iGroupIdx, const std::string & sValue, uint64_t & llInstanceID, SMCtx * poSMCtx)`
-> 往集群写入一个值，并指定状态机和上下文。开发者使用这个API可以进行非常丰富的扩展开发。
+往集群写入一个值，并指定状态机和上下文。开发者使用这个API可以进行非常丰富的扩展开发。
 
 > 该API与上面介绍的`Propose`API共享相同的参数与返回值说明。
 
@@ -47,35 +47,35 @@
  - `PaxosTryCommitRet_ExecuteFail`: 状态机转移函数失败。
 
 #### `const uint64_t GetNowInstanceID(const int iGroupIdx)`
-> 获取当前PhxPaxos正在进行的提议所对应的ID，也可认作全局最大的ID。
+获取当前PhxPaxos正在进行的提议所对应的ID，也可认作全局最大的ID。
 
 #### `const nodeid_t GetMyNodeID() const`
-> 获取当前节点的IP/PORT信息。
+获取当前节点的IP/PORT信息。
 
 ## 状态机相关API
 #### `void AddStateMachine(StateMachine * poSM)`
-> 添加一个状态机到所有Group.
+添加一个状态机到所有Group.
 
 #### `void AddStateMachine(const int iGroupIdx, StateMachine * poSM)`
-> 添加一个状态机到指定Group.
+添加一个状态机到指定Group.
 
 ## Checkpoint相关API
 关于Checkpoint的定义与作用请参考资料[状态机Checkpoint详解](https://github.com/tencent-wechat/phxpaxos/wiki/%E7%8A%B6%E6%80%81%E6%9C%BACheckpoint%E8%AF%A6%E8%A7%A3)
 
 #### `void SetHoldPaxosLogCount(const uint64_t llHoldCount)`
-> 设置在Checkpoint之前需要保留的PaxosLog数量。
+设置在Checkpoint之前需要保留的PaxosLog数量。
 
 #### `PauseCheckpointReplayer()`
-> 暂停镜像状态机的状态转移。(需要在Options里面设置`bUseCheckpointReplayer`为`true`才会开启镜像状态机模块)
+暂停镜像状态机的状态转移。(需要在Options里面设置`bUseCheckpointReplayer`为`true`才会开启镜像状态机模块)
 
 #### `ContinueCheckpointReplayer()`
-> 继续镜像状态机的状态转移。
+继续镜像状态机的状态转移。
 
 #### `PausePaxosLogCleaner()` 
-> 暂停删除PaxosLog, 由于删除PaxosLog也要暂用一定的I/O资源，所有开发者可以随意通过API控制删除PaxosLog的时间。
+暂停删除PaxosLog, 由于删除PaxosLog也要暂用一定的I/O资源，所有开发者可以随意通过API控制删除PaxosLog的时间。
 
 #### `ContinuePaxosLogCleaner()`
-> 继续删除PaxosLog.
+继续删除PaxosLog.
 
 ## 成员管理相关API
 
@@ -85,59 +85,59 @@
  - `Paxos_MembershipOp_NoGid`: 没开启成员管理的集群禁止进行成员管理相关API的调用。集群初始化默认开启成员管理，在Options里面设置`bUseMembership`为`false`则会关闭成员管理功能。
 
 #### `int ShowMembership(const int iGroupIdx, NodeInfoList & vecNodeInfoList)`
-> 获取当前集群所有成员列表。
+获取当前集群所有成员列表。
 
 #### `AddMember(const int iGroupIdx, const NodeInfo & oNode)`
-> 往集群添加一个成员。
+往集群添加一个成员。
 
 #### 返回值
  - `Paxos_MembershipOp_Add_NodeExist`: 尝试添加的成员已存在。
 
 #### `RemoveMember(const int iGroupIdx, const NodeInfo & oNode)`
-> 剔除一个成员。
+剔除一个成员。
 
 #### 返回值
  - `Paxos_MembershipOp_Remove_NodeNotExist`: 尝试剔除的成员不存在。
 
 #### `ChangeMember(const int iGroupIdx, const NodeInfo & oFromNode, const NodeInfo & oToNode)`
-> 替换一个成员
+替换一个成员
 
 #### 返回值
  - `Paxos_MembershipOp_Change_NoChange`: 该替换操作对集群成员列表并未产生实质变化(被替换节点不存在且替换节点已存在)。
 
 ## Master相关API
-> Master选举模块也是基于普通状态机实现，开发者需要在状态机`GroupSMInfo`里面设置`bIsUseMaster`才会开启Master选举。
+Master选举模块也是基于普通状态机实现，开发者需要在状态机`GroupSMInfo`里面设置`bIsUseMaster`才会开启Master选举。
 
 #### `NodeInfo GetMaster(const int iGroupIdx)`
-> 获取当前Master节点信息。
+获取当前Master节点信息。
 
 #### `NodeInfo GetMasterWithVersion(const int iGroupIdx, uint64_t & llVersion)`
-> 获取当前Master节点信息以及Master版本号信息。
+获取当前Master节点信息以及Master版本号信息。
 
 #### `const bool IsIMMaster(const int iGroupIdx)`
-> 检查当前节点是否Master.
+检查当前节点是否Master.
 
 #### `SetMasterLease(const int iGroupIdx, const int iLeaseTimeMs)`
-> 设置Master的租约时间。
+设置Master的租约时间。
 
 #### `DropMaster(const int iGroupIdx)`
-> 放弃当前节点为Master.
+放弃当前节点为Master.
 
 ## 过载保护相关API
 
 #### `void SetTimeoutMs(const int iTimeoutMs)`
-> 设置`Propose`API的超时时间（注意超时并不意味着该次Propose失败）。
+设置`Propose`API的超时时间（注意超时并不意味着该次Propose失败）。
 
 #### `SetMaxHoldThreads(const int iGroupIdx, const int iMaxHoldThreads)`
-> 设置`Propose`API最多挂起的线程。对于每个Group的`Propose`在内部是通过线程锁来进行串行化的，通过设置这个值，使得在过载的情况下不会挂死太多线程。
+设置`Propose`API最多挂起的线程。对于每个Group的`Propose`在内部是通过线程锁来进行串行化的，通过设置这个值，使得在过载的情况下不会挂死太多线程。
 
 #### `SetProposeWaitTimeThresholdMS(const int iGroupIdx, const int iWaitTimeThresholdMS)`
-> 设置一个线程挂起等待时间的阈值，系统会根据这个阈值进行`Propose`API的自适应过载保护，当被系统判定需要进行过载保护时，会随机的进行一些`Propose`请求的直接快速拒绝，使得这些请求不会进入线程等待。
+设置一个线程挂起等待时间的阈值，系统会根据这个阈值进行`Propose`API的自适应过载保护，当被系统判定需要进行过载保护时，会随机的进行一些`Propose`请求的直接快速拒绝，使得这些请求不会进入线程等待。
 
 ## 其他API
 
 #### `SetLogSync(const int iGroupIdx, const bool bLogSync)`
-> 动态设置PhxPaxos写磁盘是否要附加fdatasync，非常有风险的接口，建议由高端开发者谨慎使用。
+动态设置PhxPaxos写磁盘是否要附加fdatasync，非常有风险的接口，建议由高端开发者谨慎使用。
 
 #### `GetInstanceValue(const int iGroupIdx, const uint64_t llInstanceID, std::string & sValue, int & iSMID)`
-> 通过`llInstanceID`获取对应的提议的值。仅当将PhxPaxos当作纯粹的有序队列来使用才会调用这个API.
+通过`llInstanceID`获取对应的提议的值。仅当将PhxPaxos当作纯粹的有序队列来使用才会调用这个API.
