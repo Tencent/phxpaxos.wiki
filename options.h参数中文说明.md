@@ -8,7 +8,7 @@
  - `int iGroupCount`PhxPaxos可以开启多个互相独立的Group，他们仅仅共享同一个存储和网络模块，使得代码变得简洁。不同的Group之间毫无联系，他们各自都是完整的Paxos协议体系，互不干扰。
  - `NodeInfo oMyNode`当前运行节点的IP/PORT参数。
  - `NodeInfoList vecNodeInfoList`Paxos由多个节点构成，这个列表设置这些节点的IP/PORT信息。当开启了PhxPaxos的成员管理功能后，这个信息仅仅会被接受一次作为集群的初始化，后面将会无视这个参数的存在。
- - `bool bUseMembership`选择是否由PhxPaxos进行集群节点的成员管理，包括接管节点成员的IP/PORT信息，进行添加/删除/替换节点操作。只有使用此功能，在进行成员变更的同时仍然能保证数据一致性。默认开启此功能。
+ - `bool bUseMembership`选择是否由PhxPaxos进行集群节点的成员管理，包括接管节点成员的IP/PORT信息，进行添加/删除/替换节点操作。只有使用此功能，在进行成员变更的同时仍然能保证数据一致性。默认开启**不开启**此功能。
  - `MembershipChangeCallback pMembershipChangeCallback`开发者可以设置一个函数指针，PhxPaxos在发现成员有变化的时候会回调这个函数，以便开发者可以在这个时刻做些什么事情。
  - `GroupSMInfoList vecGroupSMInfoList`一个二维列表，分别对应各个Group的状态机列表。
  - `Breakpoint * poBreakpoint`PhxPaxos会在程序运行的一些关键位置调用这些断点函数，开发者可以自行实现这些函数，比如可以用来监控或统计上报。
