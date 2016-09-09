@@ -82,7 +82,7 @@
 #### 成员管理相关API返回值统一说明
  - `Paxos_MembershipOp_GidNotSame`: 修改成员的过程中节点GID改变了(GID为集群初始化随机生成的唯一证书)。这错误很罕见，一般是由于数据被人为篡改或其他拜占庭问题导致。
  - `Paxos_MembershipOp_VersionConflit`: 修改冲突，一般由于修改的过程中成员出现变化了，比如其他节点也同时在发起修改成员的操作。针对此错误码建议开发者重新获取当前成员列表以评估是否要再进行重试修改。
- - `Paxos_MembershipOp_NoGid`: 没开启成员管理的集群禁止进行成员管理相关API的调用。集群初始化默认开启成员管理，在Options里面设置`bUseMembership`为`false`则会关闭成员管理功能。
+ - `Paxos_MembershipOp_NoGid`: 没开启成员管理的集群禁止进行成员管理相关API的调用。集群初始化默认**不开启**成员管理，在Options里面设置`bUseMembership`为`true`则会开启成员管理功能。
 
 #### `int ShowMembership(const int iGroupIdx, NodeInfoList & vecNodeInfoList)`
 获取当前集群所有成员列表。
