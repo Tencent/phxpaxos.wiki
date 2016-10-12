@@ -5,6 +5,7 @@
  - [options.h参数中文说明](https://github.com/tencent-wechat/phxpaxos/wiki/options.h%E5%8F%82%E6%95%B0%E4%B8%AD%E6%96%87%E8%AF%B4%E6%98%8E)
  - [node.h API中文说明](https://github.com/tencent-wechat/phxpaxos/wiki/node.h-API%E4%B8%AD%E6%96%87%E8%AF%B4%E6%98%8E)
  - [状态机Checkpoint详解](https://github.com/tencent-wechat/phxpaxos/wiki/%E7%8A%B6%E6%80%81%E6%9C%BACheckpoint%E8%AF%A6%E8%A7%A3)
+ - [PhxPaxos使用经验以及可能遇到的问题](https://github.com/tencent-wechat/phxpaxos/wiki/PhxPaxos%E4%BD%BF%E7%94%A8%E7%BB%8F%E9%AA%8C%E4%BB%A5%E5%8F%8A%E5%8F%AF%E8%83%BD%E9%81%87%E5%88%B0%E7%9A%84%E9%97%AE%E9%A2%98)
 
 ### 文章
  - [实现的一些原理和细节](http://mp.weixin.qq.com/s?__biz=MzI4NDMyNTU2Mw==&mid=2247483695&idx=1&sn=91ea422913fc62579e020e941d1d059e#rd)
