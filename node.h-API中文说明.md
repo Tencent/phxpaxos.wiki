@@ -52,6 +52,22 @@
 #### `const nodeid_t GetMyNodeID() const`
 获取当前节点的IP/PORT信息。
 
+## 批量Propose API
+
+### `int BatchPropose(const int iGroupIdx, const std::string & sValue, uint64_t & llInstanceID, uint32_t & iBatchIndex, SMCtx * poSMCtx)`
+
+批量Propose接口，调用此接口的参数含义与上面的Propose一致。需要在`options`设置`bUserBatchPropose`为true才能使用批量接口。
+
+调用此接口后，请求将会进入等待队列，当队列请求个数超过指定阈值或队列堆积时间超过指定阈值，库会自动将这些请求合并成一个Propose请求进行Paxos协议提交。这些请求提交成功后将会获得相同的`InstanceID`，但不同的`BatchIndex`。`BatchIndex`标识这些请求在状态机的确定的执行顺序。`BatchIndex`从0开始。
+
+### `void SetBatchCount(const int iGroupIdx, const int iBatchCount)`
+
+设置批量等待队列最大个数。
+
+### `void SetBatchDelayTimeMs(const int iGroupIdx, const int iBatchDelayTimeMs)`
+
+设置批量等待队列最大等待时间。
+
 ## 状态机相关API
 #### `void AddStateMachine(StateMachine * poSM)`
 添加一个状态机到所有Group.
