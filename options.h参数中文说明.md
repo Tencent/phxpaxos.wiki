@@ -17,3 +17,4 @@
  - `LogFunc pLogFunc`PhxPaxos有非常丰富的日志助于开发者定位问题，开发者可以实现自己的打日志函数。
  - `LogLevel eLogLevel`默认的日志仅仅会进行屏幕的标准输出，如使用我们默认的模块，可通过这个来控制日志的级别。
  - `bool bUseCheckpointReplayer`我们提供一种镜像状态机的机制帮助开发者进行状态机数据的Checkpoint生成，这个参数控制是否启用这种模式，当然这个要搭配`sm.h`里面的一些函数来使用。
+ - `bUserBatchPropose`设置是否启动批量Propose接口。
