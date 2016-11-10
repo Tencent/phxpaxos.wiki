@@ -3,7 +3,7 @@
 ### 关于磁盘的选择
 
 PhxPaxos的写磁盘会产生比较多的随机写，所以对sata并不友好，建议在SSD的基础上使用PhxPaxos。
-当然如果仍然想在sata上使用，则需要开发者自行实现LogStorage(参见`phxpaxos/storage.h`)，以更好的适配sata磁盘。
+当然如果仍然想在sata上使用，则需要开发者自行实现LogStorage(参见[如何使用自己的存储以及网络模块来构建PhxPaxos](https://github.com/tencent-wechat/phxpaxos/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8%E8%87%AA%E5%B7%B1%E7%9A%84%E5%AD%98%E5%82%A8%E4%BB%A5%E5%8F%8A%E7%BD%91%E7%BB%9C%E6%A8%A1%E5%9D%97%E6%9D%A5%E6%9E%84%E5%BB%BAPhxPaxos))，以更好的适配sata磁盘。
 
 ### fdatasync的性能问题
 
