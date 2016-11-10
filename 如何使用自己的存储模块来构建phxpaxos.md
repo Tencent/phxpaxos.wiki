@@ -11,3 +11,7 @@
 - 所有函数，成功返回0，不成功返回其他。
 - 所有`Get`相关函数，数据不存在返回1。
 - 必须严格实现所有函数，缺一不可。
+
+# 通过`include/phxpaxos/options.h`设置自己的存储模块。
+
+选项参数为`Options::poLogStorage`, 注意，poLogStorage必须在PhxPaxos的Node实例之后进行析构。
