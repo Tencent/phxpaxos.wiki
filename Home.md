@@ -15,3 +15,6 @@
  - [Paxos理论介绍(2): Multi-Paxos与Leader](https://zhuanlan.zhihu.com/p/21466932)
  - [Paxos理论介绍(3): Master选举](https://zhuanlan.zhihu.com/p/21540239)
  - [Paxos理论介绍(4): 动态成员变更](https://zhuanlan.zhihu.com/p/22148265)
+
+### 第三方文章
+ - [第三方文章汇集以及帮助](https://github.com/tencent-wechat/phxpaxos/wiki/%E7%AC%AC%E4%B8%89%E6%96%B9%E6%96%87%E7%AB%A0%E6%B1%87%E9%9B%86%E4%BB%A5%E5%8F%8A%E5%B8%AE%E5%8A%A9)
