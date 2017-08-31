@@ -23,4 +23,31 @@ fdatasync每次刷盘是以pagesize为最小单位进行（可能是4KB），那
 
 [状态机Checkpoint详解](https://github.com/tencent-wechat/phxpaxos/wiki/%E7%8A%B6%E6%80%81%E6%9C%BACheckpoint%E8%AF%A6%E8%A7%A3)提到，PaxosLog保留越多，就越少几率触发Checkpoint的同步，在有条件的情况下必然使保留越多越好。实际情况应该根据业务请求数据大小情况，算一下这个值对应的数据有多少，并根据自身的磁盘情况来决定，还有就是要算一下这个值对应的产生这么多请求需要的时间，实际就是你能容忍机器离线落后并不进行Checkpoint拉取的时间。
 
+### 使用BatchPropose带来的checkpoint更新问题
+
+一般Checkpoint InstanceID(后面简称CPID)的更新，可在状态机Execute执行成功后，则更新到当前执行的InstanceID。
+
+但由于BatchPropose使得多个Propose请求获得相同的InstanceID，那么在状态机Execute阶段，会连续Execute相同的InstanceID里面的不同Value，这时候如果第一个Value就更新了CPID，而后面一些Value执行失败，而刚好这时候又发生重启，那么这个InstanceID的Values将不再会被Execute，从而导致丢失数据。这是因为CPID代表着[0, CPID]的Instance都已经被完全Execute完了。
+
+如何解决这个问题，比较简易的做法是，始终更新CPID为当前Execute成功的InstanceID - 1.
+
+相关讨论Issue [#56](https://github.com/Tencent/phxpaxos/issues/56)
+
+### 更严格的使用Master功能
+
+目前PhxPaxos提供的Master具有严格唯一性，这使得我们在限定写入操作只发生在Master上的话，那么Master上就可以立即读出最新数据，使得读取效率非常高。但其实这还不够严格，因为限定在Master写入，不代表限定了在Master上生效，而只有限定在Master上生效，才能满足Master读出最新数据的要求。
+
+这里列一个写入步骤，然后进行问题分析。
+ - 1. 通过`GetMaster`获得Master信息，判定自己是否Master，如果是则继续，否则退出。
+ - 2. 进行`Propose`操作进行写入。
+ - 3. 进行状态机的`Execute`操作。
+
+这里可以看到一个时间差，在`Propose`之前是Master，不代表在`Execute`的时候还是Master（为什么会出现这个偏差，这是跨线程同步原因，具体大家可以分析），这样就使得一个写入操作在非Master上生效，而这时候最新的Master上则不一定能立即读出这个写入的数据。
+
+一个简单的修改即可解决问题，使得最终我们达到严格限定写入在Master生效的要求。修改后的步骤如下：
+ - 1. 通过`GetMasterWithVersion`获得Master信息和Master版本号，判定自己是否Master，如果是则继续，否则退出。
+ - 2. 进行`Propose`操作进行写入，写入数据携带Master版本号。
+ - 3. 进行状态机的`Execute`操作， Execute过程中判断携带Master版本号是否与当前Master版本号相同，如果不同则拒绝这次写入。
+
+
 ### 待持续补充
