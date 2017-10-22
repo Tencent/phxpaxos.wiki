@@ -47,7 +47,10 @@
  - `PaxosTryCommitRet_ExecuteFail`: 状态机转移函数失败。
 
 #### `const uint64_t GetNowInstanceID(const int iGroupIdx)`
-获取当前PhxPaxos正在进行的提议所对应的ID，也可认作全局最大的ID。
+获取当前PhxPaxos正在进行的提议所对应的ID，也可认作当前节点所见的最大的ID。
+
+#### `const uint64_t GetMinChosenInstanceID(const int iGroupIdx)`
+获取当前节点所保留的Paxos log的最小InstanceID， 也就是当前节点可通过`GetInstanceValue`接口读出的Instance范围的最小值。
 
 #### `const nodeid_t GetMyNodeID() const`
 获取当前节点的IP/PORT信息。
